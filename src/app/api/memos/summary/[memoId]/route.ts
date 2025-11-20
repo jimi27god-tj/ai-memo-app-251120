@@ -3,10 +3,10 @@ import { supabase } from '@/lib/supabaseClient'
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { memoId: string } }
+  { params }: { params: Promise<{ memoId: string }> }
 ) {
   try {
-    const { memoId } = params
+    const { memoId } = await params
 
     if (!memoId) {
       return NextResponse.json(
