@@ -1,0 +1,251 @@
+@import 'tailwindcss';
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* line-clamp 내부의 마크다운 리스트 스타일 보호 */
+.line-clamp-3 .wmde-markdown ul,
+.line-clamp-3 .wmde-markdown ol {
+  display: block !important;
+  -webkit-box-orient: initial !important;
+}
+
+.line-clamp-3 .wmde-markdown li {
+  display: list-item !important;
+  -webkit-box-orient: initial !important;
+}
+
+/* Markdown Preview Styles */
+.wmde-markdown {
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.6;
+  display: block !important;
+}
+
+/* 마크다운 컨테이너 내부 리스트 보호 */
+.markdown-content .wmde-markdown ul,
+.markdown-content .wmde-markdown ol {
+  display: block !important;
+  -webkit-box-orient: initial !important;
+  -webkit-line-clamp: initial !important;
+}
+
+.markdown-content .wmde-markdown li {
+  display: list-item !important;
+  -webkit-box-orient: initial !important;
+  -webkit-line-clamp: initial !important;
+}
+
+.wmde-markdown ul,
+.wmde-markdown ol {
+  margin: 0.5em 0 !important;
+  padding-left: 2em !important;
+  list-style-position: outside !important;
+  display: block !important;
+}
+
+.wmde-markdown ul {
+  list-style-type: disc !important;
+}
+
+.wmde-markdown ol {
+  list-style-type: decimal !important;
+}
+
+.wmde-markdown li {
+  margin: 0.25em 0 !important;
+  display: list-item !important;
+  list-style-position: outside !important;
+  padding-left: 0.25em !important;
+  -webkit-box-orient: initial !important;
+}
+
+.wmde-markdown li::marker {
+  color: #111827 !important;
+  font-weight: 700 !important;
+  display: list-item !important;
+}
+
+/* 블렛포인트가 더 잘 보이도록 추가 스타일 */
+.wmde-markdown ul li::marker {
+  color: #111827 !important;
+  font-weight: bold !important;
+}
+
+.wmde-markdown ul li {
+  list-style-type: disc !important;
+  display: list-item !important;
+}
+
+.wmde-markdown ol li {
+  list-style-type: decimal !important;
+  display: list-item !important;
+}
+
+.wmde-markdown ul ul,
+.wmde-markdown ol ol,
+.wmde-markdown ul ol,
+.wmde-markdown ol ul {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+.wmde-markdown h1,
+.wmde-markdown h2,
+.wmde-markdown h3,
+.wmde-markdown h4,
+.wmde-markdown h5,
+.wmde-markdown h6 {
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.wmde-markdown h1 {
+  font-size: 2em;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.3em;
+}
+
+.wmde-markdown h2 {
+  font-size: 1.5em;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.3em;
+}
+
+.wmde-markdown h3 {
+  font-size: 1.25em;
+}
+
+.wmde-markdown h4 {
+  font-size: 1em;
+}
+
+.wmde-markdown h5 {
+  font-size: 0.875em;
+}
+
+.wmde-markdown h6 {
+  font-size: 0.85em;
+  color: #6b7280;
+}
+
+.wmde-markdown p {
+  margin: 0.5em 0;
+}
+
+.wmde-markdown code {
+  background-color: #f3f4f6;
+  border-radius: 3px;
+  padding: 0.2em 0.4em;
+  font-size: 0.9em;
+  font-family: 'Courier New', monospace;
+  color: #e83e8c;
+}
+
+.wmde-markdown pre {
+  background-color: #f3f4f6;
+  border-radius: 6px;
+  padding: 1em;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.wmde-markdown pre code {
+  background-color: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.wmde-markdown blockquote {
+  border-left: 4px solid #d1d5db;
+  padding-left: 1em;
+  margin: 1em 0;
+  color: #6b7280;
+}
+
+.wmde-markdown table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  width: 100%;
+}
+
+.wmde-markdown table th,
+.wmde-markdown table td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5em;
+}
+
+.wmde-markdown table th {
+  background-color: #f9fafb;
+  font-weight: 600;
+}
+
+.wmde-markdown a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.wmde-markdown a:hover {
+  text-decoration: underline;
+}
+
+.wmde-markdown img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 1em 0;
+}
+
+.wmde-markdown hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 1.5em 0;
+}
+
+.wmde-markdown strong {
+  font-weight: 600;
+}
+
+.wmde-markdown em {
+  font-style: italic;
+}
